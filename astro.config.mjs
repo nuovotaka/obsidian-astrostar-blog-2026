@@ -1,10 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import starlightObsidian, { obsidianSidebarEntries } from 'starlight-obsidian'
+import starlightObsidian from 'starlight-obsidian';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://nuovotaka.com/',
 	integrations: [
 		starlight({
 			plugins: [
@@ -14,20 +15,14 @@ export default defineConfig({
         }),
       ],
 			title: 'NUOVOTAKA',
-			// social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			// sidebar: [
-			// 	{
-			// 		label: 'Guides',
-			// 		items: [
-			// 			// Each item here is one entry in the navigation menu.
-			// 			{ label: 'Example Guide', slug: 'guides/example' },
-			// 		],
-			// 	},
-			// 	{
-			// 		label: 'Reference',
-			// 		items: [{ autogenerate: { directory: 'reference' } }],
-			// 	},
-			// ],
+
+			// 日本語サイトとして設定
+      locales: {
+        root: {
+          label: '日本語',
+          lang: 'ja',
+        },
+      },
 		}),
 	],
 });
